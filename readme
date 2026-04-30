@@ -1,0 +1,23 @@
+Example Format for ReadMe.txt:
+Project Name: EASY DAQ
+ 
+Version: V1.1 
+Date: June 19, 2025 
+Author: [Y PAVAN KUMAR]
+ 
+Summary of Changes:
+- Added RESISTANCE,VOLTAGE AND CAPACITANCE IMAGES
+- Implemented SD card write operation
+
+ 
+Files Included:
+- /GUI/RESISTANCE.PY
+- /GUI/VOLTAGE.PY
+- /GUI/CAPACITANCE.PY
+- /GUI/SD_CARD_WRITE.PY
+- /GUI/OSCILLOSCOPE.PY
+ 
+Notes:
+- Tested basic SD_CARD_WRITE functionality with sample TEXT
+- ADDED IMAGES FOR RESISTANCE,VOLTAGE AND CAPACITANCE
+- IN OSCILLOSCOPE.PY THE Y AXIS VALUES ARE RAW ADC VALUES

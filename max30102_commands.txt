@@ -1,0 +1,39 @@
+# MAX30102 Heart Rate Sensor Configuration Sequence
+# This file contains RAW I2C commands for the EasyDAQ I2C Terminal.
+# Load this file and click "Run Sequence".
+
+PRINT Initializing Heart Rate Sensor...
+
+# 1. Reset
+W 57 09 40
+WAIT 0.5
+
+# 2. Interrupt Enable (A_FULL + PPG_RDY)
+W 57 02 C0
+W 57 03 00
+
+# 3. FIFO Setup (Avg 4, Rollover En)
+W 57 08 4F
+W 57 04 00    # FIFO Wr Ptr
+W 57 05 00    # Ovr Counter
+W 57 06 00    # FIFO Rd Ptr
+
+# 4. Mode Config (SpO2 Mode: Red + IR)
+W 57 09 03
+
+# 5. SpO2 Config (Range 4096, 100Hz)
+W 57 0A 27
+
+# 6. LED Pulse Amplitude (7mA approx)
+W 57 0C 24    # LED1 (Red)
+W 57 0D 24    # LED2 (IR)
+
+PRINT Configuration Complete!
+PRINT Verifying Mode (Expect 0x03)...
+R 57 09
+
+PRINT Reading Status (Expect new data)...
+R 57 00
+
+PRINT Sensor is now running.
+PRINT Use 'R 57 07' to read FIFO data manually.
